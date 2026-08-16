@@ -9,14 +9,14 @@ interface MenuProps extends HTMLAttributes<HTMLUListElement> {
 }
 
 export const Menu = ({ className, ...htmlAttrs }: MenuProps) => {
-  const ul = useRef(null);
+  const ul = useRef<HTMLUListElement>(null);
   const [dropdownMenu, setDropdownMenu] = useState([]);
 
   useEffect(() => {
     const calculate = () => {
       const temp = [];
       for (let i = 0; i < ul.current.children.length; i++) {
-        const item = ul.current.children[i];
+        const item = ul.current.children[i] as HTMLLIElement;
         const lifted = item.offsetTop > 0;
         if (lifted) {
           temp.push(menuItems.find((el) => el.id === item.dataset.itemId));

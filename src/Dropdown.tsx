@@ -5,7 +5,7 @@ import "./Dropdown.css";
 interface DropdownProps extends HTMLAttributes<HTMLDivElement> {
   className?: string;
   menuItems: MenuItemDTO[];
-  ulRef: React.RefObject<any>;
+  ulRef: React.RefObject<HTMLUListElement>;
 }
 
 export const Dropdown = ({
@@ -16,13 +16,12 @@ export const Dropdown = ({
 }: DropdownProps) => {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
 
-  const handleClick = () => {
-    setIsDropdownOpen((isDropdownOpen) => !isDropdownOpen);
-  };
-
   return (
     <div className={`Dropdown ${className ?? ""}`} {...htmlAttrs}>
-      <button className="Dropdown_Trigger" onClick={handleClick}>
+      <button
+        className="Dropdown_Trigger"
+        onClick={() => setIsDropdownOpen((isDropdownOpen) => !isDropdownOpen)}
+      >
         …
       </button>
 
